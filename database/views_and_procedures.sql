@@ -20,3 +20,14 @@ SELECT
   u.email AS owner_email
 FROM grounds g
 JOIN users u ON u.id = g.owner_id;
+
+-- View 2: Monthly Revenue Summary
+CREATE OR REPLACE VIEW v_monthly_revenue AS
+SELECT
+  DATE_FORMAT(booking_date, '%Y-%m') AS month_key,
+  COUNT(*) AS total_bookings,
+  COALESCE(SUM(amount), 0) AS total_revenue
+FROM bookings
+WHERE status IN ('CONFIRMED', 'COMPLETED')
+GROUP BY DATE_FORMAT(booking_date, '%Y-%m')
+ORDER BY month_key ASC;
