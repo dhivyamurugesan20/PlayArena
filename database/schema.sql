@@ -106,3 +106,39 @@ CREATE TABLE bookings (
 -- 7. Teams
 CREATE TABLE teams (
   id VARCHAR(36) PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  sport VARCHAR(60) NOT NULL,
+  city VARCHAR(80) NOT NULL,
+  captain_id VARCHAR(36) NOT NULL,
+  accent_color VARCHAR(20) NOT NULL DEFAULT '#123D2A',
+  max_members INT NOT NULL DEFAULT 12,
+  founded_year VARCHAR(4),
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_teams_captain FOREIGN KEY (captain_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- 8. Team Members
+CREATE TABLE team_members (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  team_id VARCHAR(36) NOT NULL,
+  user_id VARCHAR(36) NULL,
+  member_name VARCHAR(120) NOT NULL,
+  role_label VARCHAR(80) NOT NULL DEFAULT 'Player',
+  phone VARCHAR(30),
+  joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_team_members_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE,
+  CONSTRAINT fk_team_members_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 9. Team Join Requests
+CREATE TABLE team_join_requests (
+  id VARCHAR(36) PRIMARY KEY,
+  team_id VARCHAR(36) NOT NULL,
+  requester_id VARCHAR(36) NULL,
+  requester_name VARCHAR(120) NOT NULL,
+  position_label VARCHAR(80) DEFAULT 'All-Rounder',
+  status ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+  requested_at DATE NOT NULL DEFAULT (CURRENT_DATE),
+  CONSTRAINT fk_join_requests_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
