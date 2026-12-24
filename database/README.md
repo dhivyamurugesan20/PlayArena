@@ -8,3 +8,8 @@
 
 ## Setup Steps
 
+1. Make sure **MySQL 8.0+** is running.
+2. Run the schema script:
+   ```bash
+   mysql -u root -p < schema.sql
+   ```
