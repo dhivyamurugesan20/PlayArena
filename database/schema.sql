@@ -142,3 +142,39 @@ CREATE TABLE team_join_requests (
   requested_at DATE NOT NULL DEFAULT (CURRENT_DATE),
   CONSTRAINT fk_join_requests_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- 10. Tournaments
+CREATE TABLE tournaments (
+  id VARCHAR(36) PRIMARY KEY,
+  name VARCHAR(180) NOT NULL,
+  sport VARCHAR(60) NOT NULL,
+  city VARCHAR(80) NOT NULL,
+  venue_name VARCHAR(160) NOT NULL,
+  event_date DATE NOT NULL,
+  registration_deadline DATE NOT NULL,
+  max_teams INT NOT NULL,
+  registered_teams INT NOT NULL DEFAULT 0,
+  entry_fee DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  prize_pool DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  status ENUM('OPEN', 'CLOSED', 'COMPLETED') NOT NULL DEFAULT 'OPEN',
+  image_url VARCHAR(500),
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- 11. Tournament Registrations
+CREATE TABLE tournament_registrations (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  tournament_id VARCHAR(36) NOT NULL,
+  team_id VARCHAR(36) NULL,
+  team_name VARCHAR(120) NOT NULL,
+  registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_trn_team (tournament_id, team_name),
+  CONSTRAINT fk_trn_reg_tournament FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE CASCADE,
+  CONSTRAINT fk_trn_reg_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 12. Tournament Match Schedule
+CREATE TABLE tournament_matches (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  tournament_id VARCHAR(36) NOT NULL,
