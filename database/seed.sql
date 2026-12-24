@@ -38,3 +38,13 @@ INSERT IGNORE INTO bookings (id, ground_id, player_id, booking_date, time_slot, 
   ('BKG-4069', 'grd-02', 'usr-102', '2026-12-26', '07:00 AM - 08:00 AM', 2400.00, 'PENDING', 'Net lane 1 & 2 session.');
 
 -- Teams
+INSERT IGNORE INTO teams (id, name, sport, city, captain_id, accent_color, max_members, founded_year, description) VALUES
+  ('tm-01', 'Coromandel United', 'Football', 'Chennai', 'usr-101', '#123D2A', 12, '2025', 'Regular Wednesday and Sunday evening 7-a-side squad.');
+
+INSERT IGNORE INTO team_members (team_id, user_id, member_name, role_label, phone) VALUES
+  ('tm-01', 'usr-101', 'Karthik Subramanian', 'Captain · Midfielder', '+91 98401 44210');
+
+-- Tournaments
+INSERT IGNORE INTO tournaments (id, name, sport, city, venue_name, event_date, registration_deadline, max_teams, registered_teams, entry_fee, prize_pool, status, description) VALUES
+  ('trn-01', 'Coastal Floodlight 7s Cup', 'Football', 'Chennai', 'Marina Turf Arena', '2027-01-18', '2027-01-10', 16, 11, 4500.00, 60000.00, 'OPEN', 'Two-day floodlit knockout and group-stage football championship.'),
+  ('trn-02', 'South Open Badminton Series', 'Badminton', 'Chennai', 'Oakwood Badminton Hall', '2027-02-07', '2027-01-30', 24, 18, 1800.00, 30000.00, 'OPEN', 'Mens, Womens, and Mixed doubles indoor tournament.');
