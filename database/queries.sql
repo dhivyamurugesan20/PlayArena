@@ -30,3 +30,11 @@ SELECT
 FROM grounds g
 LEFT JOIN bookings b ON b.ground_id = g.id
 GROUP BY g.sport
+ORDER BY total_bookings DESC;
+
+-- 4. Owner revenue report
+SELECT
+  u.name AS owner_name,
+  g.name AS ground_name,
+  COUNT(b.id) AS confirmed_slots,
+  COALESCE(SUM(b.amount), 0) AS revenue
