@@ -14,3 +14,11 @@ WHERE ground_id = 'grd-01'
   AND slot_date = '2026-12-27';
 
 -- 2. Monthly platform revenue summary
+SELECT
+  DATE_FORMAT(booking_date, '%Y-%m') AS month_key,
+  COUNT(*) AS total_bookings,
+  SUM(amount) AS total_revenue
+FROM bookings
+WHERE status IN ('CONFIRMED', 'COMPLETED')
+GROUP BY month_key
+ORDER BY month_key ASC;
