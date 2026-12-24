@@ -80,3 +80,5 @@ src/
 - Bookings, approvals, team actions, and reviews update client-side preview state only until connected to the live backend API.
 
 <!-- milestone-31 -->
+
+<!-- milestone-32 -->
