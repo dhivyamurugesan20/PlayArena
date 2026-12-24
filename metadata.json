@@ -1,0 +1,6 @@
+{
+  "name": "PlayArena",
+  "description": "Book Your Ground. Build Your Team. Play Your Game. Modern sports ground booking, team management, and tournament platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
