@@ -53,3 +53,14 @@ CREATE PROCEDURE sp_get_unavailable_slots(
 BEGIN
   SELECT time_slot, 'BOOKED' AS reason
   FROM bookings
+  WHERE ground_id = p_ground_id
+    AND booking_date = p_date
+    AND status NOT IN ('CANCELLED', 'REJECTED')
+  UNION
+  SELECT time_slot, COALESCE(reason, 'BLOCKED') AS reason
+  FROM blocked_slots
+  WHERE ground_id = p_ground_id
+    AND slot_date = p_date
+  ORDER BY time_slot ASC;
+END //
+DELIMITER ;
