@@ -18,3 +18,8 @@
    mysql -u root -p < seed.sql
    ```
 4. Configure the connection string inside the backend `.env` or environment variables:
+   ```
+   DB_URL=jdbc:mysql://localhost:3306/playarena_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+   DB_USERNAME=root
+   DB_PASSWORD=your_mysql_password
+   ```
