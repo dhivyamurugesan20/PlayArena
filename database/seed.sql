@@ -28,3 +28,13 @@ INSERT IGNORE INTO grounds (id, owner_id, name, sport, city, state, address, pin
 INSERT IGNORE INTO ground_facilities (ground_id, facility_name) VALUES
   ('grd-01', 'Floodlights'), ('grd-01', 'Parking'), ('grd-01', 'Changing Rooms'), ('grd-01', 'Drinking Water'), ('grd-01', 'Washrooms'),
   ('grd-02', 'Floodlights'), ('grd-02', 'Parking'), ('grd-02', 'Seating Gallery'), ('grd-02', 'First Aid'),
+  ('grd-03', 'Air Conditioned'), ('grd-03', 'Changing Rooms'), ('grd-03', 'Equipment Rental'), ('grd-03', 'Parking'),
+  ('grd-04', 'Floodlights'), ('grd-04', 'Drinking Water'), ('grd-04', 'Seating Gallery');
+
+-- Bookings
+INSERT IGNORE INTO bookings (id, ground_id, player_id, booking_date, time_slot, amount, status, notes) VALUES
+  ('BKG-4081', 'grd-01', 'usr-101', '2026-12-27', '07:00 PM - 08:00 PM', 1800.00, 'CONFIRMED', 'Friendly 7v7 vs Adyar Strikers.'),
+  ('BKG-4082', 'grd-03', 'usr-101', '2026-12-29', '06:00 AM - 07:00 AM', 650.00, 'PENDING', 'Court 2 preferred.'),
+  ('BKG-4069', 'grd-02', 'usr-102', '2026-12-26', '07:00 AM - 08:00 AM', 2400.00, 'PENDING', 'Net lane 1 & 2 session.');
+
+-- Teams
