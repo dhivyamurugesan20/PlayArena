@@ -22,3 +22,11 @@ FROM bookings
 WHERE status IN ('CONFIRMED', 'COMPLETED')
 GROUP BY month_key
 ORDER BY month_key ASC;
+
+-- 3. Sport demand breakdown
+SELECT
+  g.sport,
+  COUNT(b.id) AS total_bookings
+FROM grounds g
+LEFT JOIN bookings b ON b.ground_id = g.id
+GROUP BY g.sport
