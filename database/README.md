@@ -13,3 +13,8 @@
    ```bash
    mysql -u root -p < schema.sql
    ```
+3. Load optional sample data (or let the Spring Boot backend auto-seed valid BCrypt demo passwords on first boot):
+   ```bash
+   mysql -u root -p < seed.sql
+   ```
+4. Configure the connection string inside the backend `.env` or environment variables:
