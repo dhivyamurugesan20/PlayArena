@@ -42,3 +42,14 @@ FROM grounds g
 LEFT JOIN bookings b ON b.ground_id = g.id
 GROUP BY g.sport
 ORDER BY total_bookings DESC;
+
+-- Stored Procedure: Get unavailable slots for a ground on a given date
+DROP PROCEDURE IF EXISTS sp_get_unavailable_slots;
+DELIMITER //
+CREATE PROCEDURE sp_get_unavailable_slots(
+  IN p_ground_id VARCHAR(36),
+  IN p_date DATE
+)
+BEGIN
+  SELECT time_slot, 'BOOKED' AS reason
+  FROM bookings
