@@ -70,3 +70,39 @@ CREATE TABLE ground_facilities (
   ground_id VARCHAR(36) NOT NULL,
   facility_name VARCHAR(80) NOT NULL,
   UNIQUE KEY uq_ground_facility (ground_id, facility_name),
+  CONSTRAINT fk_ground_facilities_ground FOREIGN KEY (ground_id) REFERENCES grounds(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 5. Blocked Availability Slots
+CREATE TABLE blocked_slots (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  ground_id VARCHAR(36) NOT NULL,
+  slot_date DATE NOT NULL,
+  time_slot VARCHAR(40) NOT NULL,
+  reason VARCHAR(200),
+  UNIQUE KEY uq_blocked_slot (ground_id, slot_date, time_slot),
+  CONSTRAINT fk_blocked_slots_ground FOREIGN KEY (ground_id) REFERENCES grounds(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 6. Bookings
+CREATE TABLE bookings (
+  id VARCHAR(36) PRIMARY KEY,
+  ground_id VARCHAR(36) NOT NULL,
+  player_id VARCHAR(36) NOT NULL,
+  booking_date DATE NOT NULL,
+  time_slot VARCHAR(40) NOT NULL,
+  amount DECIMAL(10, 2) NOT NULL,
+  status ENUM('PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+  notes VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_bookings_ground FOREIGN KEY (ground_id) REFERENCES grounds(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_bookings_player FOREIGN KEY (player_id) REFERENCES users(id) ON DELETE RESTRICT,
+  INDEX idx_bookings_ground_date (ground_id, booking_date, status),
+  INDEX idx_bookings_player (player_id, created_at),
+  INDEX idx_bookings_status (status)
+) ENGINE=InnoDB;
+
+-- 7. Teams
+CREATE TABLE teams (
+  id VARCHAR(36) PRIMARY KEY,
