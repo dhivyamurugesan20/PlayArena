@@ -31,3 +31,14 @@ FROM bookings
 WHERE status IN ('CONFIRMED', 'COMPLETED')
 GROUP BY DATE_FORMAT(booking_date, '%Y-%m')
 ORDER BY month_key ASC;
+
+-- View 3: Sport Demand Breakdown
+CREATE OR REPLACE VIEW v_sport_demand AS
+SELECT
+  g.sport,
+  COUNT(b.id) AS total_bookings,
+  COALESCE(SUM(CASE WHEN b.status IN ('CONFIRMED', 'COMPLETED') THEN b.amount ELSE 0 END), 0) AS total_revenue
+FROM grounds g
+LEFT JOIN bookings b ON b.ground_id = g.id
+GROUP BY g.sport
+ORDER BY total_bookings DESC;
