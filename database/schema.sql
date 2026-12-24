@@ -178,3 +178,39 @@ CREATE TABLE tournament_registrations (
 CREATE TABLE tournament_matches (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   tournament_id VARCHAR(36) NOT NULL,
+  round_name VARCHAR(80) NOT NULL,
+  match_title VARCHAR(180) NOT NULL,
+  schedule_label VARCHAR(80) NOT NULL,
+  score_label VARCHAR(60) NOT NULL DEFAULT 'Scheduled',
+  CONSTRAINT fk_trn_matches_tournament FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 13. Reviews
+CREATE TABLE reviews (
+  id VARCHAR(36) PRIMARY KEY,
+  ground_id VARCHAR(36) NOT NULL,
+  author_id VARCHAR(36) NULL,
+  author_name VARCHAR(120) NOT NULL,
+  author_role VARCHAR(100) DEFAULT 'Verified Player',
+  rating TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  comment TEXT NOT NULL,
+  review_date DATE NOT NULL DEFAULT (CURRENT_DATE),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_reviews_ground FOREIGN KEY (ground_id) REFERENCES grounds(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reviews_author FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 14. Complaints
+CREATE TABLE complaints (
+  id VARCHAR(36) PRIMARY KEY,
+  ground_id VARCHAR(36) NULL,
+  ground_name VARCHAR(160) NOT NULL,
+  submitted_by_id VARCHAR(36) NULL,
+  submitted_by_name VARCHAR(120) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  details TEXT NOT NULL,
+  status ENUM('OPEN', 'IN_PROGRESS', 'RESOLVED') NOT NULL DEFAULT 'OPEN',
+  submitted_date DATE NOT NULL DEFAULT (CURRENT_DATE),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_complaints_ground FOREIGN KEY (ground_id) REFERENCES grounds(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
