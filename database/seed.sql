@@ -8,3 +8,13 @@
 USE playarena_db;
 
 -- Demo users (passwords are set/hashed cleanly by backend DataInitializer on boot)
+INSERT IGNORE INTO users (id, name, email, phone, password_hash, role, city, bio, status, joined_at) VALUES
+  ('usr-101', 'Karthik Subramanian', 'player@playarena.in', '+91 98401 44210', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'PLAYER', 'Chennai', 'Weekend midfielder and box cricket captain organizing regular 7-a-side leagues.', 'ACTIVE', '2026-01-14'),
+  ('usr-102', 'Rohan Deshmukh', 'rohan.d@example.com', '+91 97654 22190', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'PLAYER', 'Pune', 'Competitive badminton doubles player.', 'ACTIVE', '2026-02-02'),
+  ('usr-103', 'Meera Krishnan', 'meera.k@example.com', '+91 94442 66102', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'PLAYER', 'Bengaluru', 'University basketball point guard and tournament organizer.', 'ACTIVE', '2026-03-19'),
+  ('usr-201', 'Arvind Rajagopal', 'owner@playarena.in', '+91 98840 77219', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'OWNER', 'Chennai', 'Managing multi-sport turf and indoor court facilities across Adyar and Velachery.', 'ACTIVE', '2025-11-08'),
+  ('usr-202', 'Pradeep Kulkarni', 'pradeep.arena@example.com', '+91 98450 90123', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'OWNER', 'Bengaluru', 'Founder of GreenLine Indoor Sports Club.', 'ACTIVE', '2025-12-03'),
+  ('usr-301', 'Nandini Venkatesh', 'admin@playarena.in', '+91 90031 81004', '$2a$10$REPLACE_WITH_BCRYPT_HASH_FROM_APP', 'ADMIN', 'Bengaluru', 'Platform operations lead overseeing venue quality verification and tournaments.', 'ACTIVE', '2025-08-01');
+
+-- Grounds
+INSERT IGNORE INTO grounds (id, owner_id, name, sport, city, state, address, pincode, price_per_hour, rating, review_count, opening_time, closing_time, surface, size_label, description, approval_status, is_active, featured) VALUES
