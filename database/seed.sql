@@ -48,3 +48,12 @@ INSERT IGNORE INTO team_members (team_id, user_id, member_name, role_label, phon
 INSERT IGNORE INTO tournaments (id, name, sport, city, venue_name, event_date, registration_deadline, max_teams, registered_teams, entry_fee, prize_pool, status, description) VALUES
   ('trn-01', 'Coastal Floodlight 7s Cup', 'Football', 'Chennai', 'Marina Turf Arena', '2027-01-18', '2027-01-10', 16, 11, 4500.00, 60000.00, 'OPEN', 'Two-day floodlit knockout and group-stage football championship.'),
   ('trn-02', 'South Open Badminton Series', 'Badminton', 'Chennai', 'Oakwood Badminton Hall', '2027-02-07', '2027-01-30', 24, 18, 1800.00, 30000.00, 'OPEN', 'Mens, Womens, and Mixed doubles indoor tournament.');
+
+-- Reviews
+INSERT IGNORE INTO reviews (id, ground_id, author_id, author_name, author_role, rating, comment, review_date) VALUES
+  ('rev-01', 'grd-01', 'usr-101', 'Karthik Subramanian', 'Team Captain, Coromandel United', 5, 'Even lighting across both touchlines and great drainage after showers.', '2026-12-12'),
+  ('rev-02', 'grd-03', 'usr-102', 'Rohan Deshmukh', 'Doubles Player, Velachery Smashers', 5, 'Zero ceiling glare when lifting high clears and sprung flooring.', '2026-12-09');
+
+-- Complaints
+INSERT IGNORE INTO complaints (id, ground_id, ground_name, submitted_by_id, submitted_by_name, subject, details, status, submitted_date) VALUES
+  ('CMP-204', 'grd-01', 'Marina Turf Arena', 'usr-101', 'Karthik Subramanian', 'Parking gate exit congestion after tournament', 'Single lane exit barrier caused delay after Sunday fixture.', 'IN_PROGRESS', '2026-12-11');
