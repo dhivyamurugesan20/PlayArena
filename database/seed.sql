@@ -18,3 +18,13 @@ INSERT IGNORE INTO users (id, name, email, phone, password_hash, role, city, bio
 
 -- Grounds
 INSERT IGNORE INTO grounds (id, owner_id, name, sport, city, state, address, pincode, price_per_hour, rating, review_count, opening_time, closing_time, surface, size_label, description, approval_status, is_active, featured) VALUES
+  ('grd-01', 'usr-201', 'Marina Turf Arena', 'Football', 'Chennai', 'Tamil Nadu', '42 East Coast Road, Thiruvanmiyur', '600041', 1800.00, 4.9, 128, '06:00', '23:00', 'FIFA Pro 50mm Synthetic Turf', '7-a-side / 5-a-side split', 'Floodlit coastal football complex featuring dual FIFA-grade synthetic pitches and covered dugout benches.', 'APPROVED', TRUE, TRUE),
+  ('grd-02', 'usr-202', 'Greenfield Cricket Oval & Nets', 'Cricket', 'Bengaluru', 'Karnataka', '19 Sarjapur Main Road, Bellandur', '560103', 2400.00, 4.8, 94, '06:00', '22:00', 'Natural Turf & Astro Practice Lanes', 'Full Oval + 4 Covered Nets', 'Manicured striped outfield paired with four floodlit practice net lanes and covered pavilion seating.', 'APPROVED', TRUE, TRUE),
+  ('grd-03', 'usr-201', 'Oakwood Badminton Hall', 'Badminton', 'Chennai', 'Tamil Nadu', '88 Velachery Bypass Road', '600042', 650.00, 4.9, 162, '05:30', '22:30', 'BWF-Approved Matte Green Synthetic Mat', '6 Indoor Courts', 'Acoustic-panelled six-court indoor hall engineered with glare-free LED lighting.', 'APPROVED', TRUE, TRUE),
+  ('grd-04', 'usr-202', 'Cedar Park Basketball Pavilion', 'Basketball', 'Bengaluru', 'Karnataka', '104 Indiranagar 12th Main', '560038', 1200.00, 4.7, 73, '06:00', '22:00', '8-Layer Cushioned Acrylic', 'Full FIBA Regulation Court', 'Shaded full-court arena with tempered glass backboards and high-grip acrylic flooring.', 'APPROVED', TRUE, TRUE),
+  ('grd-08', 'usr-201', 'Kovai Prime Night Turf', 'Football', 'Coimbatore', 'Tamil Nadu', '301 Avinashi Road, Peelamedu', '641004', 1300.00, 4.7, 0, '06:00', '23:00', '45mm Non-Infill Turf', '6-a-side Pitch', 'Newly built neighborhood football turf awaiting platform safety verification.', 'PENDING', FALSE, FALSE);
+
+-- Facilities
+INSERT IGNORE INTO ground_facilities (ground_id, facility_name) VALUES
+  ('grd-01', 'Floodlights'), ('grd-01', 'Parking'), ('grd-01', 'Changing Rooms'), ('grd-01', 'Drinking Water'), ('grd-01', 'Washrooms'),
+  ('grd-02', 'Floodlights'), ('grd-02', 'Parking'), ('grd-02', 'Seating Gallery'), ('grd-02', 'First Aid'),
