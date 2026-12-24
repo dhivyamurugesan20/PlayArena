@@ -38,3 +38,9 @@ SELECT
   g.name AS ground_name,
   COUNT(b.id) AS confirmed_slots,
   COALESCE(SUM(b.amount), 0) AS revenue
+FROM grounds g
+JOIN users u ON u.id = g.owner_id
+LEFT JOIN bookings b
+  ON b.ground_id = g.id AND b.status IN ('CONFIRMED', 'COMPLETED')
+GROUP BY u.name, g.name
+ORDER BY revenue DESC;
